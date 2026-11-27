@@ -31,3 +31,12 @@ a { text-decoration: none; }
 [hidden] { display: none !important; }
 @media(max-width:991.98px) { .navbar-collapse { padding-top: 1rem; } }
 @media(max-width:575.98px) { .display-4 { font-size: 2.2rem; } .navbar-brand { font-size: 1rem; } }
+
+/* Chi tiết giày: không cắt ảnh, gallery nhỏ và dễ bấm. */
+#detail-content { align-items:start !important; }
+#detail-image { height:360px; object-fit:contain; background:#fff; }
+#detail-description { line-height:1.85; }
+.shoe-thumb { border:1px solid #dce1e7; border-radius:8px; padding:5px; background:#fff; }
+.shoe-thumb img { width:64px; height:64px; object-fit:contain; }
+.shoe-thumb:focus-visible { outline:3px solid #dc3545; outline-offset:3px; }
+@media(max-width:767px) { #detail-image { height:270px; } }

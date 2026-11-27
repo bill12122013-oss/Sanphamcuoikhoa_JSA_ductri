@@ -12,14 +12,7 @@ function formatDetailPrice(value) {
   return new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }).format(value);
 }
 
-function readDetailCart() {
-  try {
-    const cart = JSON.parse(localStorage.getItem("shoesZoneCart") || "[]");
-    return Array.isArray(cart) ? cart : [];
-  } catch {
-    return [];
-  }
-}
+function readDetailCart() { return readShoeCart(); }
 
 function updateDetailCartCount() {
   const count = readDetailCart().reduce((sum, item) => sum + (Number(item?.quantity) || 0), 0);
@@ -29,17 +22,29 @@ function updateDetailCartCount() {
 
 function renderProduct(product) {
   const image = document.querySelector("#detail-image");
-  image.src = product.image || "Cuoikhoaweb/assets/giay_trangchu.png";
-  image.alt = product.name;
-  image.addEventListener("error", () => {
-    image.src = "Cuoikhoaweb/assets/giay_trangchu.png";
-  }, { once: true });
+  setShoeImage(image, product.images[0] || product.image, product.name);
 
   document.querySelector("#detail-name").textContent = product.name;
   document.querySelector("#detail-price").textContent = formatDetailPrice(product.price);
   document.querySelector("#detail-description").textContent = product.desc;
   document.querySelector("#detail-stock").textContent = `Tồn kho mẫu: ${product.stock}`;
   document.querySelector("#detail-add-to-cart").disabled = product.stock < 1;
+  document.title = product.name + " | Shoes Zone";
+  document.querySelector("#detail-info").textContent = "Thương hiệu: " + product.brand + " · SKU: " + product.sku;
+  document.querySelector("#detail-rating").textContent = product.rating === null ? "Chưa có điểm đánh giá" : product.rating + "/5 · Dữ liệu mẫu";
+  document.querySelector("#detail-quantity").max = product.stock;
+  const gallery = document.querySelector("#detail-gallery");
+  gallery.replaceChildren();
+  product.images.forEach((url, index) => {
+    const button = document.createElement("button");
+    button.className = "shoe-thumb"; button.type = "button";
+    button.setAttribute("aria-label", "Xem ảnh " + (index + 1));
+    const thumb = document.createElement("img");
+    setShoeImage(thumb, url, product.name);
+    button.append(thumb);
+    button.addEventListener("click", () => setShoeImage(image, url, product.name));
+    gallery.append(button);
+  });
   detailContent.hidden = false;
   detailStatus.textContent = "";
 }
@@ -49,6 +54,8 @@ async function loadProductDetail() {
   isLoadingDetail = true;
   retryDetail.hidden = true;
   detailContent.hidden = true;
+  currentProduct = null;
+  detailContent.setAttribute("aria-busy", "true");
   detailStatus.className = "text-secondary mb-3";
   detailStatus.textContent = "Đang tải sản phẩm...";
 
@@ -61,46 +68,21 @@ async function loadProductDetail() {
     retryDetail.hidden = !Number.isSafeInteger(Number(productId)) || Number(productId) < 1;
   } finally {
     isLoadingDetail = false;
+    detailContent.setAttribute("aria-busy", "false");
   }
 }
 
 function addDetailProductToCart() {
   if (!currentProduct) return;
-  const size = document.querySelector("#detail-size").value;
   detailCartMessage.className = "text-danger mt-3 mb-0";
-  if (!["39", "40", "41", "42"].includes(size)) {
-    detailCartMessage.textContent = "Vui lòng chọn size hợp lệ.";
-    return;
-  }
-
-  const cart = readDetailCart();
-  const item = cart.find(entry => entry?.id === currentProduct.id && entry.size === size);
-  const total = cart
-    .filter(entry => entry?.id === currentProduct.id)
-    .reduce((sum, entry) => sum + (Number(entry.quantity) || 0), 0);
-  if (total >= currentProduct.stock) {
-    detailCartMessage.textContent = "Số lượng trong giỏ đã đạt tồn kho mẫu của sản phẩm.";
-    return;
-  }
-
-  if (item) item.quantity = (Number(item.quantity) || 0) + 1;
-  else cart.push({
-    id: currentProduct.id,
-    name: currentProduct.name,
-    image: currentProduct.image,
-    price: currentProduct.price,
-    size,
-    quantity: 1,
-  });
-
   try {
-    localStorage.setItem("shoesZoneCart", JSON.stringify(cart));
+    const size = document.querySelector("#detail-size").value;
+    const quantity = Number(document.querySelector("#detail-quantity").value);
+    saveShoeToCart(currentProduct, size, quantity);
     updateDetailCartCount();
     detailCartMessage.className = "text-success mt-3 mb-0";
-    detailCartMessage.textContent = `Đã thêm ${currentProduct.name}, size ${size}, vào giỏ.`;
-  } catch {
-    detailCartMessage.textContent = "Không lưu được giỏ hàng. Kiểm tra quyền Local Storage của trình duyệt.";
-  }
+    detailCartMessage.textContent = "Đã thêm " + quantity + " đôi " + currentProduct.name + ", size " + size + ", vào giỏ.";
+  } catch (error) { detailCartMessage.textContent = error.message || "Không lưu được giỏ hàng."; }
 }
 
 retryDetail.addEventListener("click", loadProductDetail);
@@ -113,4 +95,20 @@ if (!productId || !Number.isSafeInteger(Number(productId)) || Number(productId) 
   detailStatus.textContent = "Thiếu hoặc sai mã sản phẩm. Hãy mở chi tiết từ một sản phẩm trong danh sách.";
 } else {
   loadProductDetail();
+}
+
+// Số lượng dùng Number thay vì parseInt để không biến 1.5 thành 1.
+function stepDetailQuantity(delta) {
+  if (!currentProduct || currentProduct.stock < 1) return;
+  const input = document.querySelector("#detail-quantity");
+  const value = Number(input.value);
+  input.value = Math.min(currentProduct.stock, Math.max(1, (Number.isInteger(value) ? value : 1) + delta));
+}
+document.querySelector("#detail-plus").addEventListener("click", () => stepDetailQuantity(1));
+document.querySelector("#detail-minus").addEventListener("click", () => stepDetailQuantity(-1));
+function setShoeImage(image, url, name) {
+  let safe = "Cuoikhoaweb/assets/giay_trangchu.png";
+  try { const value = new URL(url); if (["http:", "https:"].includes(value.protocol)) safe = value.href; } catch {}
+  image.src = safe; image.alt = name;
+  image.onerror = () => { image.onerror = null; image.src = "Cuoikhoaweb/assets/giay_trangchu.png"; };
 }

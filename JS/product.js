@@ -71,12 +71,7 @@ async function loadProducts() {
 }
 
 // Giữ luồng localStorage đã có của học sinh và cấu trúc mà JS/cart.js đang đọc.
-function readProductCart() {
-  try {
-    const cart = JSON.parse(localStorage.getItem("shoesZoneCart") || "[]");
-    return Array.isArray(cart) ? cart : [];
-  } catch { return []; }
-}
+function readProductCart() { return readShoeCart(); }
 
 function updateCartCount() {
   const cart = readProductCart();
@@ -85,26 +80,12 @@ function updateCartCount() {
 
 function addToCart(product, size) {
   cartMessage.className = "text-danger mb-3";
-  if (!["39", "40", "41", "42"].includes(size)) {
-    cartMessage.textContent = "Vui lòng chọn size hợp lệ.";
-    return;
-  }
-  const cart = readProductCart();
-  const item = cart.find(item => item?.id === product.id && item.size === size);
-  // Kiểm tra tổng số lượng của cùng một mẫu giày, kể cả các size khác nhau.
-  const total = cart.filter(item => item?.id === product.id).reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
-  if (total >= product.stock) {
-    cartMessage.textContent = "Số lượng trong giỏ đã đạt tồn kho mẫu của sản phẩm.";
-    return;
-  }
-  if (item) item.quantity = (Number(item.quantity) || 0) + 1;
-  else cart.push({ id: product.id, name: product.name, image: product.image, price: product.price, size, quantity: 1 });
   try {
-    localStorage.setItem("shoesZoneCart", JSON.stringify(cart));
+    saveShoeToCart(product, size, 1);
     updateCartCount();
     cartMessage.className = "text-success mb-3";
-    cartMessage.textContent = `Đã thêm ${product.name}, size ${size}, vào giỏ.`;
-  } catch { cartMessage.textContent = "Không lưu được giỏ hàng. Kiểm tra quyền Local Storage của trình duyệt."; }
+    cartMessage.textContent = "Đã thêm " + product.name + ", size " + size + ", vào giỏ.";
+  } catch (error) { cartMessage.textContent = error.message || "Không lưu được giỏ hàng."; }
 }
 
 productSearch.addEventListener("input", renderProducts);

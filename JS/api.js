@@ -2,6 +2,13 @@
 
 // BƯỚC 2: Chuẩn hóa dữ liệu API về cấu trúc mà giỏ hàng cũ đang dùng.
 function normalizeProduct(product) {
+  if (!product || !Number.isSafeInteger(product.id) || typeof product.title !== "string" ||
+      !Number.isFinite(product.price) || product.price < 0 || !Number.isInteger(product.stock) || product.stock < 0) {
+    throw new Error("Dữ liệu sản phẩm không hợp lệ.");
+  }
+  if (!["mens-shoes", "womens-shoes"].includes(product.category)) {
+    throw new Error("Sản phẩm không thuộc danh mục giày của cửa hàng.");
+  }
   return {
     id: product.id,
     name: product.title,
@@ -9,6 +16,10 @@ function normalizeProduct(product) {
     image: product.thumbnail,
     price: Math.round(product.price * API_CONFIG.DEMO_USD_TO_VND),
     stock: product.stock,
+    images: Array.isArray(product.images) ? product.images : [],
+    brand: product.brand || "Chưa có thông tin",
+    sku: product.sku || "Chưa có thông tin",
+    rating: Number.isFinite(product.rating) ? product.rating : null,
   };
 }
 
@@ -25,7 +36,7 @@ async function fetchProducts() {
 
 async function fetchProductById(id) {
   const productId = Number(id);
-  if (!Number.isSafeInteger(productId) || productId < 1) {
+  if (!/^[1-9]\d{0,7}$/.test(String(id)) || !Number.isSafeInteger(productId)) {
     throw new Error("Mã sản phẩm không hợp lệ.");
   }
 
@@ -33,7 +44,7 @@ async function fetchProductById(id) {
   if (!response.ok) throw new Error(`Không tải được sản phẩm (HTTP ${response.status}).`);
 
   const product = await response.json();
-  if (!product || typeof product !== "object" || !Number.isSafeInteger(product.id)) {
+  if (!product || typeof product !== "object" || product.id !== productId) {
     throw new Error("API trả dữ liệu sản phẩm không đúng cấu trúc.");
   }
   return normalizeProduct(product);

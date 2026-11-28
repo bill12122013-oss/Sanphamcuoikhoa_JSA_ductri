@@ -127,3 +127,14 @@ Chọn cùng ID và size thì tăng số lượng; size khác tạo dòng khác.
 | Dữ liệu giỏ/tài khoản bị hỏng | Không crash hoặc hiển thị code HTML |
 
 Kiểm tra UI trực tiếp trên trình duyệt là việc cần làm thêm. Chỉ hoàn thành một ưu tiên rồi chuyển sang bước tiếp theo; không cần làm xong toàn bộ shop trong buổi đầu.
+
+## Phần chi tiết và thêm giỏ đã bổ sung
+
+Đọc `JS/config.js` (SIZES) → `JS/api.js` → `JS/cart-store.js` →
+`JS/product-detail.js`. Danh sách và chi tiết cùng dùng `saveShoeToCart()`.
+Chi tiết có gallery, thương hiệu/SKU/điểm và ô số lượng. Chặn số lượng lẻ,
+trống, âm, 0 và vượt tổng tồn kho giữa các size. Size demo thống nhất 38–43.
+
+Giỏ vẫn giữ cấu trúc cũ trong `shoesZoneCart` để tương thích `cart.js`, chưa
+chuyển thành chỉ ID. Buổi tiếp theo cần lấy lại tên/ảnh/giá/stock từ API khi mở
+giỏ. Xem `NOTE_REVIEW_CUA_THAY.txt` cho yêu cầu và output cuối buổi.

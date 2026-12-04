@@ -1,53 +1,24 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const registerForm = document.getElementById("registerForm");
-
-  if (!registerForm) return;
-
-  registerForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    const name = document.getElementById("regName")?.value.trim() || "";
-    const email = document.getElementById("regEmail")?.value.trim().toLowerCase() || "";
-    const password = document.getElementById("regPassword")?.value || "";
-    const confirmPassword = document.getElementById("regConfirmPassword")?.value || "";
-
-    if (!name || !email || !password || !confirmPassword) {
-      alert("Vui lòng điền đầy đủ thông tin bắt buộc!");
-      return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      alert("Email không hợp lệ. Vui lòng kiểm tra lại!");
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      alert("Mật khẩu xác nhận không khớp! Vui lòng kiểm tra lại.");
-      return;
-    }
-
-    if (password.length < 6) {
-      alert("Mật khẩu phải có ít nhất 6 ký tự!");
-      return;
-    }
-
-    let users = [];
-    try {
-      users = JSON.parse(localStorage.getItem("shoesZoneUsers")) || [];
-    } catch (error) {
-      users = [];
-    }
-
-    const existingUser = users.find((user) => user.email.toLowerCase() === email);
-    if (existingUser) {
-      alert("Email này đã được đăng ký cho tài khoản khác!");
-      return;
-    }
-
+"use strict";
+const registerForm = document.getElementById("registerForm");
+registerForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim().toLowerCase();
+  const password = document.getElementById("regPassword").value;
+  const confirm = document.getElementById("regConfirmPassword").value;
+  if (name.length < 2 || name.length > 60) return showAccountMessage("Họ tên cần từ 2 đến 60 ký tự.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 100) return showAccountMessage("Nhập email hợp lệ.");
+  if (password.trim().length < 6 || password.length > 72) return showAccountMessage("Mật khẩu cần từ 6 đến 72 ký tự, không chỉ gồm dấu cách.");
+  if (password !== confirm) return showAccountMessage("Mật khẩu xác nhận chưa khớp.");
+  if (!document.getElementById("termsCheck").checked) return showAccountMessage("Em cần đồng ý trước khi đăng ký.");
+  const users = readUsers();
+  if (users.some(user => user.email.trim().toLowerCase() === email)) return showAccountMessage("Email này đã đăng ký.");
+  try {
+    // Đây là tài khoản thực hành localStorage, không dùng mật khẩu thật.
     users.push({ name, email, password });
-    localStorage.setItem("shoesZoneUsers", JSON.stringify(users));
-
-    alert("Đăng ký tài khoản thành công! Vui lòng đăng nhập.");
-    window.location.href = "login.html";
-  });
+    Store.write("shoesZoneUsers", users);
+    showAccountMessage("Đăng ký thành công. Đang chuyển tới đăng nhập...", "success");
+    registerForm.querySelector('button[type="submit"]').disabled = true;
+    setTimeout(() => { location.href = "login.html"; }, 800);
+  } catch (error) { showAccountMessage(error.message); }
 });

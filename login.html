@@ -38,12 +38,12 @@
               <p class="text-secondary small">Chào mừng bạn quay lại với Shoes Zone</p>
             </div>
 
-            <p class="small text-secondary">Tài khoản demo trên trình duyệt; không dùng mật khẩu thật.</p><form id="loginForm">
+            <p class="small text-secondary">Tài khoản demo trên trình duyệt; không dùng mật khẩu thật.</p><p id="message-box" role="status" aria-live="polite"></p><form novalidate id="loginForm">
               <div class="mb-3">
                 <label class="form-label fw-semibold small">Email</label>
                 <div class="input-group">
                   <span class="input-group-text bg-light"><i class="fa-solid fa-user text-muted"></i></span>
-                  <input type="email" class="form-control" id="loginEmail" autocomplete="username" required placeholder="Nhập email của bạn">
+                  <input type="email" maxlength="100" class="form-control" id="loginEmail" autocomplete="username" required placeholder="Nhập email của bạn">
                 </div>
               </div>
 
@@ -51,7 +51,7 @@
                 <label class="form-label fw-semibold small">Mật khẩu</label>
                 <div class="input-group">
                   <span class="input-group-text bg-light"><i class="fa-solid fa-key text-muted"></i></span>
-                  <input type="password" class="form-control" id="loginPassword" autocomplete="current-password" required placeholder="Nhập mật khẩu">
+                  <input type="password" maxlength="72" class="form-control" id="loginPassword" autocomplete="current-password" required placeholder="Nhập mật khẩu">
                 </div>
               </div>
 
@@ -74,6 +74,8 @@
       <p class="small mb-0 text-secondary">© 2026 Shoes Zone. All rights reserved.</p>
     </div>
   </footer>
-    <script src="JS/login.js"></script>
+<script src="JS/storage.js" defer></script>
+<script src="JS/account.js" defer></script>
+<script src="JS/login.js" defer></script>
 </body>
 </html>

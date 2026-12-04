@@ -8,6 +8,8 @@ const retryButton = document.querySelector("#retry-products");
 const cartMessage = document.querySelector("#cart-message");
 let products = [];
 let isLoading = false;
+let productsReady = false;
+const sort = document.getElementById("product-sort");
 
 function formatPrice(value) {
   return new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }).format(value);
@@ -37,19 +39,22 @@ function createProductCard(product) {
 
 // BƯỚC 5: Tìm trên mảng đã tải; không gọi API theo từng ký tự.
 function renderProducts() {
+  if (!productsReady) return;
   const keyword = productSearch.value.trim().toLowerCase();
   const result = products.filter(product => product.name.toLowerCase().includes(keyword));
+  if (sort.value === "asc") result.sort((a,b) => a.price - b.price);
+  if (sort.value === "desc") result.sort((a,b) => b.price - a.price);
   productList.replaceChildren();
   result.forEach(product => productList.append(createProductCard(product)));
   productStatus.className = "text-secondary mb-3";
   productStatus.textContent = result.length ? `Hiển thị ${result.length} mẫu giày` : "Không tìm thấy giày phù hợp.";
-  // TODO HS 03: Thêm select sắp xếp giá trên mảng result, không sửa mảng products gốc.
+
 }
 
 // BƯỚC 6: Nối fetch -> render, có trạng thái đang tải và lỗi/thử lại.
 async function loadProducts() {
   if (isLoading) return;
-  isLoading = true;
+  isLoading = true; productsReady = false; sort.disabled = true;
   productSearch.disabled = true;
   retryButton.hidden = true;
   productList.setAttribute("aria-busy", "true");
@@ -57,7 +62,9 @@ async function loadProducts() {
   productStatus.textContent = "Đang tải giày...";
   try {
     products = await fetchProducts();
+    productsReady = true;
     renderProducts();
+    sort.disabled = false;
     productSearch.disabled = false;
   } catch (error) {
     productList.replaceChildren();
@@ -94,5 +101,5 @@ window.addEventListener("storage", updateCartCount);
 updateCartCount();
 loadProducts();
 
-// TODO HS 05: Giỏ/checkout cần đọc lại giá, tên và stock từ API theo ID.
-// Size 39-42 chỉ là lựa chọn DEMO; DummyJSON không trả tồn kho theo size.
+// Size do website quy định; nguồn chỉ có tồn kho chung của sản phẩm.
+sort.addEventListener("change", renderProducts);

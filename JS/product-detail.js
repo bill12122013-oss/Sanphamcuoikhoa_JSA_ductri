@@ -21,6 +21,7 @@ function updateDetailCartCount() {
 }
 
 function renderProduct(product) {
+  loadRelatedShoes(product.id);
   const image = document.querySelector("#detail-image");
   setShoeImage(image, product.images[0] || product.image, product.name);
 
@@ -111,4 +112,24 @@ function setShoeImage(image, url, name) {
   try { const value = new URL(url); if (["http:", "https:"].includes(value.protocol)) safe = value.href; } catch {}
   image.src = safe; image.alt = name;
   image.onerror = () => { image.onerror = null; image.src = "Cuoikhoaweb/assets/giay_trangchu.png"; };
+}
+
+// Tách riêng để lỗi phần gợi ý không làm mất chi tiết chính.
+async function loadRelatedShoes(currentId) {
+  const status = document.getElementById("related-status");
+  status.textContent = "Đang tải...";
+  try {
+    const products = (await fetchProducts()).filter(product => product.id !== currentId).slice(0,4);
+    const list = document.getElementById("related-list"); list.replaceChildren();
+    products.forEach(product => {
+      const column = document.createElement("div"); column.className = "col-sm-6 col-lg-3";
+      column.innerHTML = '<article class="card h-100 p-3"><img class="w-100" style="height:180px;object-fit:contain" alt=""><h3 class="h6 mt-3"></h3><p></p><a class="btn btn-outline-danger mt-auto">Xem chi tiết</a></article>';
+      setShoeImage(column.querySelector("img"), product.image, product.name);
+      column.querySelector("h3").textContent = product.name;
+      column.querySelector("p").textContent = formatDetailPrice(product.price);
+      column.querySelector("a").href = "product-detail.html?id=" + product.id;
+      list.append(column);
+    });
+    status.textContent = products.length ? "" : "Chưa có giày liên quan.";
+  } catch { status.textContent = "Chưa tải được giày liên quan. Em tải lại trang để thử lại."; }
 }

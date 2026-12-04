@@ -2,7 +2,7 @@
 
 // BƯỚC 2: Chuẩn hóa dữ liệu API về cấu trúc mà giỏ hàng cũ đang dùng.
 function normalizeProduct(product) {
-  if (!product || !Number.isSafeInteger(product.id) || typeof product.title !== "string" ||
+  if (!product || !Number.isSafeInteger(product.id) || product.id < 1 || typeof product.title !== "string" ||
       !Number.isFinite(product.price) || product.price < 0 || !Number.isInteger(product.stock) || product.stock < 0) {
     throw new Error("Dữ liệu sản phẩm không hợp lệ.");
   }

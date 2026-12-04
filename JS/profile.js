@@ -1,40 +1,15 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const profileContainer = document.getElementById("profile-info");
-
-  if (!profileContainer) return;
-
-  let currentUser = null;
-  try {
-    currentUser = JSON.parse(localStorage.getItem("shoesZoneUser"));
-  } catch (error) {
-    currentUser = null;
-  }
-
-  if (!currentUser || !currentUser.isLoggedIn) {
-    alert("Bạn chưa đăng nhập! Vui lòng đăng nhập trước.");
-    window.location.href = "login.html";
-    return;
-  }
-
-  profileContainer.innerHTML = `
-    <ul class="list-group list-group-flush">
-      <li class="list-group-item d-flex justify-content-between py-3">
-        <span class="text-secondary fw-semibold">Họ và tên:</span>
-        <span class="fw-bold">${currentUser.name || "Chưa cập nhật"}</span>
-      </li>
-      <li class="list-group-item d-flex justify-content-between py-3">
-        <span class="text-secondary fw-semibold">Email:</span>
-        <span class="fw-bold">${currentUser.email || "Chưa cập nhật"}</span>
-      </li>
-      <li class="list-group-item d-flex justify-content-between py-3">
-        <span class="text-secondary fw-semibold">Trạng thái:</span>
-        <span class="badge bg-success">Đang hoạt động</span>
-      </li>
-    </ul>
-  `;
-});
-
+"use strict";
+const info = document.getElementById("profile-info");
+const user = Store.read("shoesZoneUser", null);
+if (!user?.isLoggedIn || typeof user.name !== "string" || typeof user.email !== "string") {
+  info.textContent = "Em chưa đăng nhập. Hãy đăng nhập để xem thông tin.";
+  const link = document.createElement("a"); link.href = "login.html"; link.textContent = "Đăng nhập"; info.append(link);
+} else {
+  ["Họ tên: " + user.name, "Email: " + user.email, "Tài khoản demo trên trình duyệt"].forEach(text => {
+    const p = document.createElement("p"); p.textContent = text; info.append(p);
+  });
+}
 function logoutUser() {
-  localStorage.removeItem("shoesZoneUser");
-  window.location.href = "index.html";
+  try { localStorage.removeItem("shoesZoneUser"); location.href = "index.html"; }
+  catch { info.textContent = "Không đăng xuất được. Kiểm tra quyền lưu trữ của trình duyệt."; }
 }

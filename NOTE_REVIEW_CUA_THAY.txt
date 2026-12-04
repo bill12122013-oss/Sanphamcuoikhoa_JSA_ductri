@@ -1,119 +1,88 @@
-﻿THẦY NOTE LẠI CHO EM
+THẦY NOTE LẠI CHO EM
 
-Thầy đã xem qua project của em. Trang chủ, danh sách và chi tiết đã lấy được
-dữ liệu từ DummyJSON. Thầy chỉnh thêm một số chỗ ở phần chi tiết và thêm giỏ
-cho hợp lý hơn, nhất là chọn size, số lượng và kiểm tra tồn kho.
-Em đọc các ghi chú dưới đây rồi chạy thử để hiểu những chỗ thầy đã chỉnh nhé.
+Thầy đã xem phần em đang làm và chỉnh tiếp để luồng chọn giày, chọn size,
+giỏ hàng và đặt đơn demo chạy thống nhất hơn. Vẫn giữ Shoes Zone,
+Bootstrap, thư mục JS và API DummyJSON của bài.
 
-PHẦN ĐÃ CÓ
+CÁC FILE THẦY ĐÃ XEM VÀ CHỈNH
 
-- config.js khai báo nguồn và danh mục giày.
-- api.js fetch danh sách/chi tiết, đổi title thành name và quy đổi giá demo.
-- home.js render sản phẩm nổi bật ở trang chủ.
-- product.js render danh sách, tìm tên, chọn size và thêm giỏ.
-- product-detail.js fetch một sản phẩm theo ID trên URL.
+JS/config.js, JS/api.js
+- Giữ danh mục mens-shoes, size 38–43 và cách quy đổi giá demo đang có.
+- Kiểm tra ID, tên, giá, tồn kho và danh mục giày trước khi dùng dữ liệu.
+- Hệ số 25.000 VND/USD chỉ để minh họa, không phải tỷ giá hiện hành.
 
-NHỮNG CHỖ THẦY ĐÃ XEM VÀ CHỈNH
+products.html, JS/product.js
+- Danh sách vẫn fetch API, có tìm tên, chọn size và thêm giỏ.
+- Thêm sắp xếp giá tăng/giảm trên mảng đã tải, không đổi mảng gốc.
+- Khóa tìm/sắp xếp khi chưa tải xong để không làm mất thông báo lỗi.
 
-JS/config.js
-- Thêm danh sách size dùng chung 38–43, khớp với lựa chọn HTML.
-- Thầy thấy giao diện có size 38/43 nhưng JS chỉ nhận 39–42, nên chỉnh cho
-  phần lựa chọn và kiểm tra size khớp nhau.
+product-detail.html, JS/product-detail.js
+- Giữ chi tiết theo ID, gallery và validate số lượng đang có.
+- Bổ sung giày cùng danh mục từ API, bỏ sản phẩm đang xem khỏi gợi ý.
+- Stock của nguồn là chung cho mẫu giày, không phải tồn kho riêng từng size.
 
-JS/api.js
-- Kiểm tra ID, tên, giá, stock và danh mục giày trước khi render.
-- Chi tiết phải trả đúng ID đã yêu cầu, không nhận sản phẩm ngoài nhóm giày.
-- Bổ sung ảnh gallery, thương hiệu, SKU và điểm để dùng ở chi tiết.
+JS/storage.js, JS/cart-store.js
+- Thêm đọc/ghi JSON dùng chung, báo lỗi nếu trình duyệt không cho lưu.
+- Giữ key shoesZoneCart; đọc được giỏ cũ nhưng bỏ tên/ảnh/giá khỏi dữ liệu lưu mới.
+- Giỏ chỉ lưu { id, size, quantity }. Cùng ID/size thì cộng vào một dòng.
+- Tổng số lượng mọi size của một ID không được vượt tồn kho API.
+- Có cập nhật badge trên các trang và khi dữ liệu đổi ở tab khác.
 
-JS/cart-store.js (mới)
-- Gom đọc/lưu giỏ dùng chung cho danh sách và chi tiết.
-- Giữ key shoesZoneCart và cấu trúc giỏ cũ, không tự xóa dữ liệu hiện có.
-- Lọc dữ liệu sai kiểu, size không hợp lệ và số lượng không phải số nguyên dương.
-- Cùng ID/cùng size thì cộng số lượng, khác size thì tách dòng.
-- Cộng tổng số lượng TẤT CẢ size của cùng một ID trước khi kiểm tra tồn kho.
-- Chỉ báo đã thêm sau khi localStorage ghi thành công.
+cart.html, JS/cart.js
+- Lấy các ID không trùng rồi fetch lại tên, ảnh, giá và tồn kho từ API.
+- Điền dữ liệu chữ bằng textContent, không ghép nội dung nguồn vào HTML.
+- Có cập nhật số lượng, xóa, tổng tiền, giỏ trống và lỗi/thử lại.
+- Đổi số lượng rồi bấm Cập nhật. Số âm, trống, số lẻ và vượt tồn kho không lưu.
+- Dòng lỗi hoặc vượt stock chưa cộng vào tổng; cần sửa trước khi đặt đơn.
+- Phí vận chuyển demo là 0 đ, tổng bằng tạm tính, không cộng phí khác ngầm.
 
-product-detail.html và JS/product-detail.js
-- Thêm ô số lượng và nút tăng/giảm, gallery ảnh, thương hiệu, SKU, điểm nguồn.
-- Số lượng dùng Number, không dùng parseInt để tránh biến 1.5 thành 1.
-- Chặn ô trống, 0, âm, số lẻ và tổng số lượng vượt stock.
-- Giữ fetch theo ID để mở link trực tiếp hoặc refresh vẫn đúng sản phẩm.
-- Có báo tải/lỗi/thử lại, ảnh dự phòng và tên trang theo sản phẩm.
-- Ghi rõ giá quy đổi demo và size là lựa chọn do website đặt.
+checkout.html, JS/checkout.js
+- Giữ bước đặt đơn ở mức demo, bỏ lựa chọn chuyển khoản chưa có xử lý.
+- Form kiểm tra họ tên, điện thoại 10 số bắt đầu bằng 0, email và địa chỉ.
+- Chặn nội dung toàn dấu cách; ghi chú không bắt buộc, có giới hạn độ dài.
+- Giỏ trống, sản phẩm lỗi hoặc tổng các size vượt stock thì chưa xác nhận được.
+- Khi xác nhận lấy lại giá/tồn kho API. Nếu giá đổi cần xem tổng mới rồi xác nhận lại.
+- Lưu đơn gần nhất vào shoesZoneLastOrder trước khi xóa giỏ.
+- Có mã đơn, thông báo xác nhận; tải lại vẫn xem được đơn vừa lưu.
+- Form sai, mất mạng hoặc lỗi lưu đơn thì giữ giỏ. Chặn bấm liên tiếp tạo đơn trùng.
+- Đây là đơn trên trình duyệt, chưa gửi tới cửa hàng, chưa thanh toán/giao hàng thật.
 
-products.html và JS/product.js
-- Nạp cart-store.js, dùng cùng hàm thêm giỏ với trang chi tiết.
-- Thêm từ card vẫn là một đôi/lần, size 38–43 đều được kiểm tra thống nhất.
+login.html, register.html, JS/account.js, JS/login.js, JS/register.js
+- Đọc danh sách tài khoản có kiểm tra kiểu dữ liệu, JSON hỏng không làm crash form.
+- Họ tên từ 2 đến 60 ký tự, email chuẩn hóa chữ thường và kiểm tra trùng.
+- Mật khẩu 6–72 ký tự, xác nhận phải khớp, không nhận chuỗi chỉ có dấu cách.
+- Có kiểm tra ô đồng ý của form đăng ký. Báo lỗi ngay trên form thay vì alert.
+- Phiên shoesZoneUser chỉ lưu tên/email/trạng thái, không lưu lại mật khẩu vào phiên.
+- Tài khoản vẫn là demo localStorage, chỉ dùng mật khẩu thực hành.
 
-style.css
-- Chỉnh ảnh chi tiết dùng contain, thêm gallery nhỏ dễ chọn.
-- Giữ bố cục hai cột desktop/một cột mobile và màu nhận diện của em.
+profile.html, JS/profile.js, JS/common.js
+- Hiện tên tài khoản trên menu, bấm vào mở hồ sơ.
+- Hồ sơ dùng textContent cho tên/email và có đăng xuất.
+- Chưa đăng nhập thì có hướng dẫn sang trang đăng nhập.
 
-NHỮNG CHỖ EM CẦN XEM THÊM
+contact.html, JS/contact.js
+- Kiểm tra họ tên, email và nội dung từ 10 đến 1000 ký tự.
+- Liên hệ được lưu demo trên trình duyệt; không báo đã gửi tới cửa hàng.
 
-JS/cart.js, cart.html và checkout.html
-- Vẫn render tên/ảnh/giá đã lưu trong storage, chưa tải lại từ API theo ID.
-- Cần kiểm tra stock khi tăng số lượng trong giỏ, kể cả khác size.
-- cart.js còn ghép dữ liệu storage vào innerHTML, cần chuyển sang DOM/textContent.
-- Checkout hiện báo đặt thành công và xóa giỏ; đây chưa phải đơn gửi tới server.
-- Phí giao hàng cần thống nhất giữa số hiển thị và số thực sự tính.
+style.css, about.html, index.html
+- Giữ màu đỏ và bố cục của em, thêm style gọn cho giỏ và form đặt đơn.
+- Nạp script đúng thứ tự để badge, tài khoản và API không chạy thiếu hàm.
 
-JS/register.js, JS/login.js, JS/profile.js
-- Phần tài khoản em tiếp tục kiểm tra cấu trúc storage và cách hiển thị tên/email.
-  Khi đưa dữ liệu lên giao diện, dùng textContent cho các nội dung này.
-- Tài khoản demo còn lưu mật khẩu dạng rõ; chỉ dùng mật khẩu demo.
+HUONG_DAN_BAT_DAU.md
+- Cập nhật hướng dẫn đúng luồng đang có để em đọc code và tự làm tiếp.
 
-BUỔI TIẾP THEO — GIỎ LẤY LẠI DỮ LIỆU API
+BUỔI SAU EM TỰ LÀM
 
-Trong một buổi, em cần hoàn thành:
+[ ] Chạy Live Server: trang chủ -> danh sách -> chi tiết -> chọn size -> giỏ -> đặt đơn demo.
+[ ] Chỉ ra request danh sách và request chi tiết trong Network, giải thích data.products.
+[ ] Thêm cùng mẫu giày hai size rồi thử tăng tổng số lượng vượt stock.
+[ ] Mở Local Storage, giải thích id, size, quantity và vì sao không lưu giá vào giỏ.
+[ ] Thử form đặt đơn sai hoặc mất mạng: giỏ phải còn, chưa có đơn mới.
+[ ] Tự thêm lọc Còn hàng, kết hợp tìm tên và sắp xếp giá.
+[ ] Tự giải thích find, filter, reduce, async/await, response.ok và JSON.parse/stringify.
+[ ] Rà giao diện điện thoại, link mạng xã hội và nội dung cửa hàng còn là minh họa.
+[ ] Xem main.html/trangchu.html: nếu không dùng thì rà link rồi dọn các trang trùng.
 
-1. Đọc shoesZoneCart và lấy các ID không trùng.
-- Dùng fetchProductById(id) để lấy lại tên, ảnh, giá và tồn kho.
-- Lấy tên/giá hiện tại từ API vì dữ liệu đã lưu trong giỏ có thể đã cũ.
-- Giữ size và quantity của từng dòng. Cùng ID khác size vẫn là hai dòng.
-
-2. Render trang cart.html bằng dữ liệu API.
-- Điền chữ bằng textContent, không ghép tên/size/ảnh storage vào innerHTML.
-- Có trạng thái đang tải, giỏ trống, lỗi và thử lại.
-- ID không tồn tại phải báo rõ; không tự thay bằng một mẫu giày khác.
-
-3. Hoàn thiện tăng/giảm/xóa và tính tiền.
-- Số lượng là số nguyên dương, tổng các size không vượt stock của một ID.
-- Cập nhật storage và badge sau mỗi thao tác hợp lệ.
-- Tạm tính = tổng giá API đã quy đổi demo nhân số lượng.
-- Giá/đơn vị phải khớp với trang danh sách và chi tiết.
-
-Output cuối buổi: chọn sản phẩm -> chọn size/số lượng -> thêm giỏ -> mở giỏ
-thấy tên/ảnh/giá từ API -> tăng/giảm/xóa -> refresh vẫn giữ đúng dữ liệu.
-Em tự giải thích được find, filter, reduce, JSON.parse, JSON.stringify
-và vì sao phải kiểm tra stock giữa các size.
-
-Nếu còn thời gian mới làm checkout demo: validate tên, điện thoại, địa chỉ;
-giỏ trống hoặc có sản phẩm chưa tải được thì không cho xác nhận. Form sai
-không xóa giỏ. Không báo đã gửi đơn đến cửa hàng khi chưa có API nhận đơn.
-
-SAU BUỔI NÀY, EM LÀM TIẾP
-
-[ ] Thêm sắp xếp giá và đổi danh mục giày nam/nữ.
-[ ] Thêm sản phẩm liên quan bằng API, bỏ sản phẩm đang xem.
-[ ] Hoàn thiện checkout demo, thống nhất phí giao hàng.
-[ ] Hoàn thiện tài khoản/profile và hiện tên/đăng xuất trên menu.
-[ ] Dọn main.html/trangchu.html nếu không còn dùng, rà lại link trước khi bỏ.
-[ ] Tự kiểm tra giao diện điện thoại/máy tính và Console.
-
-LƯU Ý
-
-- Nguồn: https://dummyjson.com/docs/products, GET công khai không cần API key.
-- Hệ số 25.000 VND/USD là số minh họa cố định, không phải tỷ giá hiện hành.
-- Stock là dữ liệu mẫu của cả sản phẩm; API không có stock cho từng size.
-- Giữ ba key cũ: shoesZoneCart, shoesZoneUsers, shoesZoneUser.
-- Khi có backend, server phải kiểm tra lại giá/tồn kho trước khi xác nhận đơn.
-
-THẦY ĐÃ KIỂM TRA
-
-- API thật danh sách giày và chi tiết trả HTTP 200.
-- Cú pháp JS và link file của trang chủ/danh sách/chi tiết.
-- Mô phỏng DOM: ảnh gallery, giá demo, ID, size 38/43, số lượng hợp lệ/sai,
-  gộp cùng ID/size, tổng stock giữa các size, badge và giỏ sai kiểu.
-- Trang chủ/danh sách vẫn render từ API sau khi bổ sung hàm dùng chung.
-
+Cuối buổi em cần trình bày được vì sao giỏ chỉ giữ lựa chọn, còn giá/tên/tồn kho
+phải lấy lại từ API. Đơn demo lưu thêm tên/giá tại lúc xác nhận để xem kết quả.
+Nguồn API công khai không cần key: https://dummyjson.com/docs/products.

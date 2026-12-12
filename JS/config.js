@@ -6,11 +6,10 @@ const API_CONFIG = {
   BASE_URL: "https://dummyjson.com",
   CATEGORY: "mens-shoes",
   LIMIT: 24,
-  // Size do bài demo quy định; nguồn không có tồn kho riêng theo size.
+  // Các size được cửa hàng hỗ trợ; nguồn dữ liệu không cung cấp tồn kho riêng theo size.
   SIZES: ["38", "39", "40", "41", "42", "43"],
-  // Hệ số minh họa cho bài tập, KHÔNG phải tỷ giá hiện hành.
-  // Quy đổi để trang mẫu dùng cùng đơn vị VND với cart.js đang có.
-  DEMO_USD_TO_VND: 25000,
+  // Quy đổi thống nhất sang đơn vị VND trên toàn bộ trang.
+  USD_TO_VND: 25000,
 };
 
 // TODO HS: Thử CATEGORY = "womens-shoes" rồi tải lại để xem dữ liệu thay đổi.

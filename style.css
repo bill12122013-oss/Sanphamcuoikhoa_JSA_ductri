@@ -11,26 +11,39 @@
 }
 
 
-/* UI cơ bản dùng chung, không thay framework Bootstrap. */
-body { font-family: "Poppins", Arial, sans-serif; color: #202632; min-height: 100vh; display: flex; flex-direction: column; }
+/* Giao diện chung */
+:root { --sz-red: #dc3545; --sz-dark: #191c24; --sz-soft: #f6f7f9; }
+body { font-family: "Poppins", Arial, sans-serif; color: #202632; background: #fff; min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }
 a { text-decoration: none; }
-.page-header { background: #f6f7f9; }
-.navbar-brand { font-size: 1.15rem; }
+.navbar { backdrop-filter: blur(12px); }
+.navbar-brand { font-size: 1.15rem; letter-spacing: -.2px; }
 .navbar-nav { row-gap: .5rem; }
+.nav-link { color: #4d5563 !important; font-weight: 500; }
+.nav-link:hover, .nav-link.active { color: var(--sz-red) !important; }
+.page-header { background: linear-gradient(135deg, #fff 0%, #f4f6f8 100%); }
+.page-header h1 { letter-spacing: -.8px; }
 .catalog-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.25rem; }
 .catalog-search { flex: 1 1 250px; max-width: 440px; }
-.product-card { border: 1px solid #e6e8ec; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px #20263208; }
-.product-image { height: 220px; object-fit: contain; padding: 18px; background: #f7f8fa; }
+.catalog-status { align-self: center; }
+.catalog-sort { flex: 0 0 220px; }
+.product-card { border: 1px solid #eceef1; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(32,38,50,.06); transition: transform .2s ease, box-shadow .2s ease; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(32,38,50,.12); }
+.product-image { height: 220px; object-fit: contain; padding: 18px; background: linear-gradient(180deg,#fafbfc,#f4f5f7); }
 .product-title, .product-description { overflow-wrap: anywhere; }
 .product-description { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.btn { border-radius: 10px; }
+.btn-danger { box-shadow: 0 6px 16px rgba(220,53,69,.18); }
+.form-control, .form-select, .input-group-text { border-radius: 10px; border-color: #dfe3e8; }
+.form-control:focus, .form-select:focus { border-color: #dc3545; box-shadow: 0 0 0 .22rem rgba(220,53,69,.12); }
 .checkout-contact-card { border-radius: 1rem; }
 .checkout-contact-icon { display: inline-grid; flex: 0 0 2.75rem; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: 50%; background: #fff1f2; color: #dc3545; }
 .checkout-contact-icon-sm { flex-basis: 2.25rem; width: 2.25rem; height: 2.25rem; font-size: .85rem; }
 .site-footer a, .site-footer .text-secondary { color: #c7ced7 !important; }
+.site-footer { background: linear-gradient(135deg,#171a21,#242936) !important; }
 [hidden] { display: none !important; }
 @media(max-width:991.98px) { .navbar-collapse { padding-top: 1rem; } }
-@media(max-width:575.98px) { .display-4 { font-size: 2.2rem; } .navbar-brand { font-size: 1rem; } }
+@media(max-width:575.98px) { .display-4 { font-size: 2.2rem; } .navbar-brand { font-size: 1rem; } .catalog-toolbar { flex-direction:column; align-items:stretch; } .catalog-search,.catalog-sort { max-width:none; flex-basis:auto; } }
 
 /* Chi tiết giày: không cắt ảnh, gallery nhỏ và dễ bấm. */
 #detail-content { align-items:start !important; }

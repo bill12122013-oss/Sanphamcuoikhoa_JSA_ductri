@@ -14,7 +14,7 @@ registerForm.addEventListener("submit", event => {
   const users = readUsers();
   if (users.some(user => user.email.trim().toLowerCase() === email)) return showAccountMessage("Email này đã đăng ký.");
   try {
-    // Đây là tài khoản thực hành localStorage, không dùng mật khẩu thật.
+    // Tài khoản được lưu bằng localStorage; không dùng mật khẩu thật.
     users.push({ name, email, password });
     Store.write("shoesZoneUsers", users);
     showAccountMessage("Đăng ký thành công. Đang chuyển tới đăng nhập...", "success");

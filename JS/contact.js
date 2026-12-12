@@ -20,7 +20,7 @@ contactForm.addEventListener("submit", event => {
     const messages = Array.isArray(old) ? old.slice(-19) : [];
     messages.push({ name: name.value, email: email.value.toLowerCase(), message: message.value, subject: document.getElementById("subject").value.trim() });
     Store.write("shoesZoneContacts", messages);
-    feedback.textContent = "Đã lưu liên hệ trên trình duyệt để thực hành. Tin nhắn chưa được gửi tới cửa hàng.";
+    feedback.textContent = "Đã lưu thông tin liên hệ trên trình duyệt. Tin nhắn chưa được gửi tới cửa hàng.";
     contactForm.reset(); contactForm.classList.remove("was-validated");
   } catch (error) { feedback.textContent = error.message; }
 });

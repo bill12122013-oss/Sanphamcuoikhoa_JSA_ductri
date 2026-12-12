@@ -46,12 +46,14 @@
       <div class="container"><p class="text-danger fw-semibold mb-2">SHOES ZONE / BỘ SƯU TẬP</p><h1 class="fw-bold">Giày cho từng bước chân</h1><p class="text-secondary mb-0">Khám phá những mẫu giày từ bộ sưu tập dành cho nam.</p></div>
     </section>
     <section class="py-5"><div class="container">
-      <div class="catalog-toolbar mb-4"><div class="catalog-search"><label for="product-search" class="form-label fw-semibold">Tìm tên giày</label><input id="product-search" class="form-control" type="search" maxlength="100" placeholder="Ví dụ: Nike, Puma..." disabled></div>
-      <p id="product-status" class="text-secondary mb-3" role="status" aria-live="polite">Đang chuẩn bị tải giày...</p>
+      <div class="catalog-toolbar mb-3">
+        <div class="catalog-search"><label for="product-search" class="form-label fw-semibold">Tìm tên giày</label><input id="product-search" class="form-control" type="search" maxlength="100" placeholder="Ví dụ: Nike, Puma..." disabled></div>
+        <div class="catalog-sort"><label for="product-sort" class="form-label fw-semibold">Sắp xếp</label><select id="product-sort" class="form-select"><option value="default">Mặc định</option><option value="asc">Giá tăng dần</option><option value="desc">Giá giảm dần</option></select></div>
+      </div>
+      <p id="product-status" class="catalog-status text-secondary mb-3" role="status" aria-live="polite">Đang chuẩn bị tải giày...</p>
       <button id="retry-products" class="btn btn-outline-danger mb-3" type="button" hidden>Thử lại</button>
       <p id="cart-message" role="status" aria-live="polite"></p>
-      <label for="product-sort" class="form-label">Sắp xếp</label><select id="product-sort" class="form-select mb-3" style="max-width:240px"><option value="default">Mặc định</option><option value="asc">Giá tăng dần</option><option value="desc">Giá giảm dần</option></select>
-<div id="product-list" class="row g-4" aria-busy="true"></div>
+      <div id="product-list" class="row g-4" aria-busy="true"></div>
     </div></section>
     <!-- JS sao chép template rồi điền dữ liệu API bằng textContent. -->
     <template id="product-card-template">

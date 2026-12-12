@@ -14,7 +14,7 @@ function normalizeProduct(product) {
     name: product.title,
     desc: product.description || "Chưa có mô tả.",
     image: product.thumbnail,
-    price: Math.round(product.price * API_CONFIG.DEMO_USD_TO_VND),
+    price: Math.round(product.price * API_CONFIG.USD_TO_VND),
     stock: product.stock,
     images: Array.isArray(product.images) ? product.images : [],
     brand: product.brand || "Chưa có thông tin",

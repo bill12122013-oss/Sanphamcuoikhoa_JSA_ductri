@@ -51,7 +51,7 @@ async function loadShoeCart() {
     });
     document.getElementById("empty-cart-msg").classList.toggle("d-none", rows.length > 0);
     document.getElementById("sub-total").textContent = document.getElementById("grand-total").textContent = shoeMoney(subtotal);
-    cartStatus.textContent = issue ? "Có sản phẩm chưa hợp lệ, chưa cộng vào tổng. Sửa giỏ trước khi đặt đơn." : rows.length ? "Giá lấy lại từ API, quy đổi theo hệ số demo 25.000 VND/USD." : "Giỏ hàng đang trống.";
+    cartStatus.textContent = issue ? "Có sản phẩm chưa hợp lệ, chưa cộng vào tổng. Sửa giỏ trước khi đặt đơn." : rows.length ? "Giá lấy lại từ API, quy đổi theo hệ số 25.000 VND/USD." : "Giỏ hàng đang trống.";
     retry.hidden = !issue;
     document.getElementById("btn-checkout").hidden = issue || !rows.length;
   } catch(error) { cartStatus.textContent = error.message; retry.hidden = false; }

@@ -95,7 +95,7 @@ checkoutForm.addEventListener("submit", async event => {
     const displayedTotal = document.getElementById("checkout-total").textContent;
     renderCheckout(items);
     if (displayedTotal !== shoeMoney(orderTotal(items))) throw new Error("Giá đã thay đổi. Kiểm tra tổng mới và xác nhận lại.");
-    const order = { id: "SZ-" + crypto.randomUUID(), receiver, items, total: orderTotal(items), currency: "VND", demo: true };
+    const order = { id: "SZ-" + crypto.randomUUID(), receiver, items, total: orderTotal(items), currency: "VND", savedLocally: true };
     // Lưu đơn trước. Nếu storage bị chặn thì không xóa giỏ, không báo thành công.
     Store.write("shoesZoneLastOrder", order);
     showOrder(order);
@@ -113,7 +113,7 @@ window.addEventListener("storage", loadCheckout);
 // Refresh màn hình xác nhận vẫn xem được đơn vừa lưu, không tạo đơn lần nữa.
 const requestedOrder = new URLSearchParams(location.search).get("order");
 const savedOrder = Store.read("shoesZoneLastOrder", null);
-if (requestedOrder && savedOrder?.id === requestedOrder && savedOrder.demo === true &&
+if (requestedOrder && savedOrder?.id === requestedOrder && savedOrder.savedLocally === true &&
     typeof savedOrder.receiver?.name === "string" && Array.isArray(savedOrder.items) &&
     savedOrder.items.every(item => item && Number.isInteger(item.quantity) && item.quantity > 0) &&
     Number.isFinite(savedOrder.total)) showOrder(savedOrder);

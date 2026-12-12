@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Đặt đơn demo | Shoes Zone</title>
+  <title>Thanh toán | Shoes Zone</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,9 +27,8 @@
   </nav>
 
   <main class="container py-5">
-<a href="cart.html">← Về giỏ hàng</a><h1 class="fw-bold mt-3">Đặt đơn demo</h1>
-<p class="text-secondary">Thực hành trên trình duyệt. Không gửi đơn đến cửa hàng, không thu tiền hoặc giao hàng.</p>
-<p id="checkout-status" role="status" aria-live="polite"></p>
+<div class="page-header rounded-4 border px-4 py-4 mb-4"><a class="text-danger fw-semibold" href="cart.html"><i class="fa-solid fa-arrow-left me-2"></i>Quay lại giỏ hàng</a><h1 class="fw-bold mt-3 mb-1">Hoàn tất đơn hàng</h1><p class="text-secondary mb-0">Điền thông tin nhận hàng để xác nhận đơn của bạn.</p></div>
+<p id="checkout-status" class="text-secondary" role="status" aria-live="polite"></p>
 <button id="checkout-retry" type="button" class="btn btn-outline-danger mb-3" hidden>Thử lại</button>
 <div id="checkout-content" class="row g-4">
 <div class="col-lg-7"><form id="checkout-form" class="form-card p-4" novalidate>
@@ -39,12 +38,11 @@
 <div class="mb-3"><label class="form-label" for="receiver-email">Email</label><input id="receiver-email" class="form-control" type="email" autocomplete="email" maxlength="100" required></div>
 <div class="mb-3"><label class="form-label" for="receiver-address">Địa chỉ</label><textarea id="receiver-address" class="form-control" autocomplete="street-address" minlength="10" maxlength="200" rows="3" required></textarea></div>
 <div class="mb-3"><label class="form-label" for="order-note">Ghi chú (không bắt buộc)</label><textarea id="order-note" class="form-control" maxlength="300" rows="2"></textarea></div>
-<p class="small text-secondary">Đơn demo chỉ lưu tại trình duyệt này. Em có thể dùng thông tin giả để thực hành.</p>
-<button id="place-order" class="btn btn-danger" type="submit" disabled>Xác nhận đơn demo</button>
+<button id="place-order" class="btn btn-danger" type="submit" disabled>Xác nhận đơn</button>
 <p id="form-feedback" class="mt-3 mb-0" role="status" aria-live="polite"></p>
 </form></div>
-<div class="col-lg-5"><section class="summary-card p-4"><h2 class="h4">Sản phẩm trong đơn</h2><ul id="checkout-items" class="list-unstyled"></ul><hr><p class="d-flex justify-content-between gap-2"><span>Tổng sản phẩm</span><strong id="checkout-total">—</strong></p><p class="small text-secondary mb-0">Giá quy đổi demo 25.000 VND/USD. Phí vận chuyển demo: 0 đ.</p></section></div></div>
-<section id="order-success" class="summary-card p-4 mt-4" hidden tabindex="-1"><h2 class="h4 text-success">Đã lưu đơn demo</h2><p id="order-code"></p><p id="order-summary"></p><p id="order-warning" role="status"></p><p>Đơn chỉ lưu trong localStorage, không phải giao dịch thật.</p><a class="btn btn-danger" href="products.html">Tiếp tục xem sản phẩm</a></section>
+<div class="col-lg-5"><section class="summary-card p-4"><h2 class="h4">Sản phẩm trong đơn</h2><ul id="checkout-items" class="list-unstyled"></ul><hr><p class="d-flex justify-content-between gap-2"><span>Tổng sản phẩm</span><strong id="checkout-total">—</strong></p><p class="small text-secondary mb-0">Giá quy đổi 25.000 VND/USD. Phí vận chuyển: 0 đ.</p></section></div></div>
+<section id="order-success" class="summary-card p-4 mt-4" hidden tabindex="-1"><h2 class="h4 text-success">Đã lưu đơn</h2><p id="order-code"></p><p id="order-summary"></p><p id="order-warning" role="status"></p><a class="btn btn-danger" href="products.html">Tiếp tục xem sản phẩm</a></section>
 </main>
 
   <footer class="site-footer bg-dark text-white mt-5 py-4 text-center">

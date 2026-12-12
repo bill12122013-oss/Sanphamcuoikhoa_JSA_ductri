@@ -5,7 +5,7 @@ if (!user?.isLoggedIn || typeof user.name !== "string" || typeof user.email !== 
   info.textContent = "Em chưa đăng nhập. Hãy đăng nhập để xem thông tin.";
   const link = document.createElement("a"); link.href = "login.html"; link.textContent = "Đăng nhập"; info.append(link);
 } else {
-  ["Họ tên: " + user.name, "Email: " + user.email, "Tài khoản demo trên trình duyệt"].forEach(text => {
+  ["Họ tên: " + user.name, "Email: " + user.email].forEach(text => {
     const p = document.createElement("p"); p.textContent = text; info.append(p);
   });
 }
